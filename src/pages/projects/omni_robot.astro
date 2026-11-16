@@ -61,7 +61,7 @@ const gallery = [
       <a class="wordmark" href={base}>Qin Bei<span>.</span></a>
 
       <nav aria-label="Main navigation">
-        <a href={`${base}#work`}>Projects</a>
+        <a href={`${base}#projects`}>Projects</a>
         <a href={`${base}#about`}>About</a>
         <a href={`${base}#experience`}>Experience</a>
         <a href={`${base}#contact`}>Contact ↗</a>
@@ -72,11 +72,11 @@ const gallery = [
       <!-- PROJECT HEADER -->
 
       <section class="project-header">
-        <a class="back-link" href={`${base}#work`}>← All projects</a>
+        <a class="back-link" href={`${base}#projects`}>← All projects</a>
 
         <p class="eyebrow">ROBOTICS · MECHANICAL DESIGN</p>
 
-        <h1>Omni-directional Robot<span>.</span></h1>
+        <h1>Omni-directional<br />Robot<span>.</span></h1>
 
         <div class="project-meta">
           <div>
@@ -190,7 +190,7 @@ const gallery = [
       <section class="next-project">
         <p class="eyebrow">MORE PROJECTS</p>
         <h2>More things I've been building<span>.</span></h2>
-        <a href={`${base}#work`}>Back to selected projects ↗</a>
+        <a href={`${base}#projects`}>Back to selected projects ↗</a>
       </section>
     </main>
 
@@ -239,7 +239,7 @@ const gallery = [
   }
 
   .wordmark {
-    font-size: 19px;
+    font-size: 22px;
     font-weight: 700;
     letter-spacing: -0.7px;
   }
@@ -284,8 +284,10 @@ const gallery = [
 
   h1 {
     margin: 0;
-    font-size: clamp(38px, 5.3vw, 70px);
-    line-height: 1.05;
+    font-size: clamp(42px, 5.2vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -0.075em;
+    font-weight: 500;
   }
 
   h2 {
@@ -504,7 +506,8 @@ const gallery = [
   .next-project > a {
     display: inline-block;
     padding-bottom: 7px;
-    border-bottom: 1px solid #999b8d;
+    border-bottom: 1px solid #648365;
+    color: #648365;
     font-size: 12px;
   }
 
@@ -596,6 +599,10 @@ const gallery = [
 
     .back-link {
       margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 8vw, 52px);
     }
 
     .project-meta {

@@ -56,7 +56,7 @@ const contributions = [
       <a class="wordmark" href={base}>Qin Bei<span>.</span></a>
 
       <nav aria-label="Main navigation">
-        <a href={`${base}#work`}>Projects</a>
+        <a href={`${base}#projects`}>Projects</a>
         <a href={`${base}#about`}>About</a>
         <a href={`${base}#experience`}>Experience</a>
         <a href={`${base}#contact`}>Contact ↗</a>
@@ -67,7 +67,7 @@ const contributions = [
       <!-- PROJECT INTRODUCTION -->
       <section class="hero">
         <div class="hero-copy">
-          <a class="back-link" href={`${base}#work`}>← All projects</a>
+          <a class="back-link" href={`${base}#projects`}>← All projects</a>
 
           <p class="eyebrow">
             VEHICLE ENGINEERING · MECHANICAL DESIGN · STUDENT DESIGN TEAM
@@ -195,7 +195,7 @@ const contributions = [
           More things I've been building<span>.</span>
         </h2>
 
-        <a href={`${base}#work`}>Back to selected projects ↗</a>
+        <a href={`${base}#projects`}>Back to selected projects ↗</a>
       </section>
     </main>
 
@@ -245,7 +245,7 @@ const contributions = [
 
   .wordmark {
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 19px;
+    font-size: 22px;
     font-weight: 700;
     letter-spacing: -0.7px;
   }
@@ -321,8 +321,8 @@ const contributions = [
 
   h1 {
     margin: 0;
-    font-size: clamp(50px, 6.2vw, 84px);
-    line-height: 0.96;
+    font-size: clamp(42px, 5.2vw, 72px);
+    line-height: 1.02;
     letter-spacing: -0.075em;
     font-weight: 500;
   }
@@ -491,10 +491,13 @@ const contributions = [
   }
 
   .chassis-gallery {
-    display: block;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px 18px;
   }
 
   .gallery-note {
+    grid-column: 1 / -1;
     padding: 12px 0;
     color: #65675e;
   }
@@ -519,13 +522,13 @@ const contributions = [
 
   .chassis-photo {
     width: 100%;
-    margin-top: 24px;
+    margin: 0;
   }
 
   .chassis-photo img {
     display: block;
     width: 100%;
-    height: auto;
+    aspect-ratio: 1.25 / 1;
     object-fit: contain;
   }
 
@@ -558,7 +561,8 @@ const contributions = [
   .next-project > a {
     display: inline-block;
     padding-bottom: 7px;
-    border-bottom: 1px solid #999b8d;
+    border-bottom: 1px solid #648365;
+    color: #648365;
     font-size: 12px;
   }
 
@@ -595,6 +599,10 @@ const contributions = [
   /* TABLETS */
 
   @media (max-width: 760px) {
+    .chassis-gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .hero {
       grid-template-columns: 1fr;
       gap: 24px;
@@ -653,7 +661,7 @@ const contributions = [
     }
 
     h1 {
-      font-size: 57px;
+      font-size: clamp(36px, 8vw, 52px);
     }
 
     .back-link {
@@ -681,6 +689,11 @@ const contributions = [
 
     .metadata > div > span:last-child {
       font-size: 10px;
+    }
+
+    .chassis-gallery {
+      grid-template-columns: 1fr;
+      gap: 20px;
     }
 
     .next-project {

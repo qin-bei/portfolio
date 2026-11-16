@@ -55,7 +55,7 @@ const projects = [
     number: "01",
     title: "U of T Baja Racing",
     categories: ["Vehicle engineering", "Mechanical design", "Student design team"],
-    description: "Tubular chassis CAD design and structural packaging.",
+    description: "Reviving and leading a student design team while developing an off-road vehicle from the ground up.",
     image: `${base}/images/baja/baja_chassis_render.jpg`,
     color: "sage",
     visual: "CAD · CHASSIS DESIGN",
@@ -66,7 +66,7 @@ const projects = [
     title: "Omni-directional Robot",
     categories: ["Robotics", "Mechanical design"],
     description:
-      "Mechanical assembly, fabricated chassis, and 3D-printed components.",
+      "Designed and fabricated a full-sized robot, integrating an omni-directional drivetrain, fabricated in-house chassis, and modular 3D-printed components.",
     image: `${base}/images/omni_robot/omni_robot_physical_assy.jpg`,
     color: "blue",
     visual: "DESIGN · FABRICATION",
@@ -77,7 +77,7 @@ const projects = [
     title: "Line-Tracking Robo-Duck",
     categories: ["Robotics", "Mechanical design"],
     description:
-      "A 3D-printed autonomous robot developed through rapid prototyping and testing.",
+      "Developed a 3D-printed autonomous robot through rapid prototyping, embedded systems integration, and iterative testing.",
     image: `${base}/images/line_tracking_duck/line_tracking_robot_mvp.jpg`,
     color: "yellow",
     visual: "PROTOTYPING · ITERATION",
@@ -88,7 +88,7 @@ const projects = [
     title: "Multi-Mechanism CNC Mill",
     categories: ["Product design", "Mechanical design"],
     description:
-      "Mechanical subsystems including the bed, spindle, and axis assemblies.",
+      "Designed and integrated mechanical subsystems for a CNC mill through 3D CAD modelling and product development.",
     image: `${base}/images/multi-mech_CNC_mill/multi_mech_CNC_mill.png`,
     color: "lavender",
     visual: "CAD · MECHANICAL SYSTEMS",
@@ -98,7 +98,7 @@ const projects = [
     number: "05",
     title: "UTAT UAS Mechanical Systems",
     categories: ["Mechanical design", "Student design team"],
-    description: "CAD development of a baffle system and winch mechanism.",
+    description: "Engineered, prototyped, and assembled a baffle system and winch mechanism for competition.",
     image: `${base}/images/UTAT_UAS/UTAT_UAS_baffle_system_CAD.png`,
     color: "mint",
     visual: "CAD · MECHANISM DESIGN",
@@ -109,11 +109,29 @@ const projects = [
     title: "Gyroscopic Salad Spinner",
     categories: ["Product design", "Mechanical design"],
     description:
-      "CAD modelling and physical prototyping of a geared, nested-ring mechanism.",
+      "Designed and prototyped a geared, nested-ring mechanism as part of a salad spinner redesign for client.",
     image: `${base}/images/gyro_salad/gyroscope_front.jpg`,
     color: "yellow",
     visual: "CAD · MECHANISM · PROTOTYPE",
     href: `${base}/projects/gyro_salad`,
+  },
+];
+
+const sideProjects = [
+  {
+    title: "Sister's Christmas Gift",
+    image: `${base}/images/side_projects/sister%27s%20christmas%20gift.png`,
+    alt: "Handmade pipe lamp built as a Christmas gift",
+  },
+  {
+    title: "Pneumatic Piston",
+    image: `${base}/images/side_projects/pneumatic%20piston.png`,
+    alt: "Small pneumatic piston mechanism held in a hand",
+  },
+  {
+    title: "LED Halloween Costume",
+    image: `${base}/images/side_projects/LED%20halloween%20costume.png`,
+    alt: "Halloween costume with a handmade illuminated mask",
   },
 ];
 ---
@@ -137,7 +155,7 @@ const projects = [
       </a>
 
       <nav aria-label="Main navigation">
-        <a href="#work">Projects</a>
+        <a href="#projects">Projects</a>
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#contact">Contact ↗</a>
@@ -159,12 +177,12 @@ const projects = [
           </p>
         </div>
 
-        <a class="explore-link" href="#work">
+        <a class="explore-link" href="#projects">
           EXPLORE MY PROJECTS <span>↓</span>
         </a>
       </section>
 
-      <section class="work" id="work">
+      <section class="work" id="projects">
         <div class="work-heading">
           <div>
             <p class="eyebrow">A SELECTION OF PROJECTS I'VE WORKED ON</p>
@@ -228,6 +246,61 @@ const projects = [
 
       </section>
 
+      <section class="side-projects" aria-labelledby="side-projects-title">
+        <div class="side-projects-heading">
+          <p class="eyebrow" id="side-projects-title">JUST FOR FUN</p>
+        </div>
+
+        <div
+          class="side-carousel"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Fun side projects"
+        >
+          <button
+            class="side-carousel-control"
+            type="button"
+            data-carousel-prev
+            aria-label="Previous side project"
+            hidden
+          >
+            ←
+          </button>
+
+          <div class="side-carousel-viewport" tabindex="0">
+            <div class="side-carousel-track">
+              {sideProjects.map((project, index) => (
+                <figure
+                  class="side-carousel-slide"
+                  aria-roledescription="slide"
+                  aria-label={`${index + 1} of ${sideProjects.length}`}
+                >
+                  <a
+                    href={project.image}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Open full-size photo: ${project.title}`}
+                  >
+                    <img src={project.image} alt={project.alt} loading="lazy" />
+                  </a>
+                  <figcaption>{project.title}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+
+          <button
+            class="side-carousel-control"
+            type="button"
+            data-carousel-next
+            aria-label="Next side project"
+            hidden
+          >
+            →
+          </button>
+        </div>
+      </section>
+
       <section class="about" id="about">
         <p class="eyebrow">A LITTLE ABOUT ME</p>
 
@@ -249,7 +322,7 @@ const projects = [
           <div class="about-copy">
             <p>
               My name is Qin Bei. I'm a mechanical engineering student at the 
-              Univeristy of Toronto. I'm constantly inspired by people and 
+              University of Toronto. I'm constantly inspired by people and
               by how thoughtful design can make everyday products more useful
               and complex systems work better. I like the idea of people 
               creating things for people—the cycle of curiosity, creativity, 
@@ -310,19 +383,26 @@ const projects = [
           Count me in<span class="period">!</span>
         </h2>
 
-        <p>
-          Let's connect!
-        </p>
 
-        <a class="contact-link" href="mailto:qin.bei@mail.utoronto.ca">
-          Get in touch ↗
-        </a>
+        <div class="contact-links">
+          <a class="contact-link" href="mailto:qin.bei@mail.utoronto.ca">
+            Email ↗
+          </a>
+          <a
+            class="contact-link"
+            href="https://www.linkedin.com/in/qin-bei/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn ↗
+          </a>
+        </div>
       </section>
     </main>
 
     <footer>
       <span>© {new Date().getFullYear()} Qin Bei</span>
-      <span>MADE WITH CURIOSITY.</span>
+      <span>MECHANICAL ENGINEERING</span>
       <a href="#home">BACK TO TOP ↑</a>
     </footer>
   </body>
@@ -357,6 +437,32 @@ const projects = [
       if (count) count.textContent = String(visibleCount);
     });
   });
+
+  const carousel = document.querySelector(".side-carousel");
+
+  if (carousel) {
+    const viewport = carousel.querySelector(".side-carousel-viewport");
+    const previous = carousel.querySelector("[data-carousel-prev]");
+    const next = carousel.querySelector("[data-carousel-next]");
+    const syncControls = () => {
+      if (!viewport || !previous || !next) return;
+
+      const hasOverflow = viewport.scrollWidth > viewport.clientWidth + 1;
+      previous.hidden = !hasOverflow || viewport.scrollLeft <= 1;
+      next.hidden = !hasOverflow ||
+        viewport.scrollLeft + viewport.clientWidth >= viewport.scrollWidth - 1;
+    };
+
+    previous?.addEventListener("click", () => {
+      viewport?.scrollBy({ left: -(viewport.clientWidth / 3), behavior: "smooth" });
+    });
+    next?.addEventListener("click", () => {
+      viewport?.scrollBy({ left: viewport.clientWidth / 3, behavior: "smooth" });
+    });
+    viewport?.addEventListener("scroll", syncControls, { passive: true });
+    window.addEventListener("resize", syncControls);
+    syncControls();
+  }
 </script>
 
 <style>
@@ -391,7 +497,7 @@ const projects = [
   }
 
   .wordmark {
-    font-size: 19px;
+    font-size: 22px;
     font-weight: 700;
     letter-spacing: -0.7px;
   }
@@ -461,7 +567,8 @@ const projects = [
     align-items: center;
     margin-bottom: 5px;
     padding-bottom: 9px;
-    border-bottom: 1px solid #9b9b8e;
+    border-bottom: 1px solid #648365;
+    color: #648365;
     font-size: 10px;
     letter-spacing: 0.8px;
   }
@@ -471,7 +578,113 @@ const projects = [
   }
 
   .work {
-    padding: 36px 6% 80px;
+    padding: 36px 6% 48px;
+  }
+
+  .side-projects {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 32px 5% 42px;
+    background: #eeede9;
+    text-align: center;
+  }
+
+  .side-projects-heading {
+    align-self: stretch;
+    margin-bottom: 18px;
+    text-align: left;
+  }
+
+  .side-projects-heading .eyebrow {
+    margin: 0;
+  }
+
+  .side-carousel {
+    position: relative;
+    width: min(100%, 1320px);
+  }
+
+  .side-carousel-viewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+    width: 100%;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .side-carousel-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .side-carousel-track {
+    display: flex;
+    width: 100%;
+  }
+
+  .side-carousel-slide {
+    flex: 0 0 33.333333%;
+    margin: 0;
+    scroll-snap-align: start;
+  }
+
+  .side-carousel-slide a {
+    display: block;
+  }
+
+  .side-carousel-slide img {
+    display: block;
+    width: 100%;
+    height: clamp(160px, 22vw, 300px);
+    object-fit: cover;
+    object-position: center 40%;
+  }
+
+  .side-carousel-slide figcaption {
+    padding: 8px 12px;
+    color: #707168;
+    font-size: 10px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .side-carousel-control {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid #d8d5cb;
+    border-radius: 50%;
+    background: transparent;
+    color: #55574f;
+    font: inherit;
+    cursor: pointer;
+    transform: translateY(-50%);
+  }
+
+  .side-carousel-control[hidden] {
+    display: none;
+  }
+
+  [data-carousel-prev] {
+    left: 16px;
+  }
+
+  [data-carousel-next] {
+    right: 16px;
+  }
+
+  .side-carousel-control:hover,
+  .side-carousel-control:focus-visible {
+    border-color: #648365;
+    color: #648365;
   }
 
   .work-heading {
@@ -553,31 +766,7 @@ const projects = [
     aspect-ratio: 1.13 / 1;
     overflow: hidden;
     isolation: isolate;
-    background: #e3e5dc;
-  }
-
-  .sage {
-    background: #dce6d7;
-  }
-
-  .blue {
-    background: #dce8f6;
-  }
-
-  .yellow {
-    background: #f3e4b6;
-  }
-
-  .coral {
-    background: #f0d8cc;
-  }
-
-  .lavender {
-    background: #e5def1;
-  }
-
-  .mint {
-    background: #d4e7df;
+    background: transparent;
   }
 
   .project-photo {
@@ -887,10 +1076,17 @@ const projects = [
 
   .contact-link {
     display: inline-block;
-    margin-top: 12px;
     padding-bottom: 7px;
-    border-bottom: 1px solid #88816b;
+    border-bottom: 1px solid #648365;
+    color: #648365;
     font-size: 13px;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 12px;
   }
 
   .contact-link:hover {
@@ -911,6 +1107,7 @@ const projects = [
     .nav,
     .intro,
     .work,
+    .side-projects,
     .about,
     .experience,
     .contact,
@@ -1012,7 +1209,7 @@ const projects = [
     }
 
     .wordmark {
-      font-size: 17px;
+      font-size: 19px;
     }
 
     nav {

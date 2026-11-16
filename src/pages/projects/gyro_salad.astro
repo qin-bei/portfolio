@@ -77,7 +77,7 @@ const gallery = [
       <a class="wordmark" href={base}>Qin Bei<span>.</span></a>
 
       <nav aria-label="Main navigation">
-        <a href={`${base}#work`}>Projects</a>
+        <a href={`${base}#projects`}>Projects</a>
         <a href={`${base}#about`}>About</a>
         <a href={`${base}#experience`}>Experience</a>
         <a href={`${base}#contact`}>Contact ↗</a>
@@ -87,14 +87,14 @@ const gallery = [
     <main>
       <!-- HERO: TEXT ONLY -->
       <section class="hero">
-        <a class="back-link" href={`${base}#work`}>← All projects</a>
+        <a class="back-link" href={`${base}#projects`}>← All projects</a>
 
         <div class="hero-copy">
           <p class="eyebrow">PRODUCT DESIGN · MECHANICAL DESIGN</p>
 
           <h1>
-            Gyroscopic Salad<br />
-            Spinner<span>.</span>
+            Gyroscopic<br />
+            Salad Spinner<span>.</span>
           </h1>
 
           <p class="subtitle">
@@ -305,7 +305,7 @@ const gallery = [
       <section class="next-project">
         <p class="eyebrow">MORE PROJECTS</p>
         <h2>More things I've been building<span>.</span></h2>
-        <a href={`${base}#work`}>Back to selected projects ↗</a>
+        <a href={`${base}#projects`}>Back to selected projects ↗</a>
       </section>
     </main>
 
@@ -351,7 +351,7 @@ const gallery = [
   }
 
   .wordmark {
-    font-size: 19px;
+    font-size: 22px;
     font-weight: 700;
     letter-spacing: -0.7px;
   }
@@ -429,8 +429,8 @@ const gallery = [
   h1 {
     max-width: 900px;
     margin: 0;
-    font-size: clamp(48px, 7vw, 94px);
-    line-height: 0.99;
+    font-size: clamp(42px, 5.2vw, 72px);
+    line-height: 1.02;
     letter-spacing: -0.075em;
     font-weight: 500;
   }
@@ -685,8 +685,8 @@ const gallery = [
 
   .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px 18px;
   }
 
   .gallery-item {
@@ -695,14 +695,17 @@ const gallery = [
   }
 
   .gallery-image {
+    position: relative;
+    display: block;
     overflow: hidden;
     background: transparent;
+    aspect-ratio: 1.25 / 1;
   }
 
   .gallery-image img {
     display: block;
     width: 100%;
-    aspect-ratio: 1.35 / 1;
+    height: 100%;
     object-fit: contain;
     background: transparent;
     transition: transform 250ms ease;
@@ -748,7 +751,8 @@ const gallery = [
   .next-project > a {
     display: inline-block;
     padding-bottom: 7px;
-    border-bottom: 1px solid #999b8d;
+    border-bottom: 1px solid #648365;
+    color: #648365;
     font-size: 12px;
   }
 
@@ -782,10 +786,6 @@ const gallery = [
 
   /* TABLETS */
   @media (max-width: 760px) {
-    h1 {
-      font-size: clamp(46px, 9vw, 68px);
-    }
-
     .metadata {
       grid-template-columns: 1fr 1fr;
     }
@@ -858,8 +858,7 @@ const gallery = [
     }
 
     h1 {
-      font-size: clamp(42px, 11vw, 52px);
-      line-height: 1.02;
+      font-size: clamp(36px, 8vw, 52px);
     }
 
     .subtitle {

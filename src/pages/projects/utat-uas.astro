@@ -58,7 +58,7 @@ const gallery = [
     <header class="nav">
       <a class="wordmark" href={base}>Qin Bei<span>.</span></a>
       <nav aria-label="Main navigation">
-        <a href={`${base}#work`}>Projects</a>
+        <a href={`${base}#projects`}>Projects</a>
         <a href={`${base}#about`}>About</a>
         <a href={`${base}#experience`}>Experience</a>
         <a href={`${base}#contact`}>Contact ↗</a>
@@ -67,9 +67,13 @@ const gallery = [
 
     <main>
       <section class="hero">
-        <a class="back-link" href={`${base}#work`}>← All projects</a>
+        <a class="back-link" href={`${base}#projects`}>← All projects</a>
         <p class="eyebrow">MECHANICAL DESIGN · STUDENT DESIGN TEAM</p>
-        <h1>U of T Aerospace Team<br />Unmanned Aerial Systems<span>.</span></h1>
+        <h1>
+          U of T Aerospace Team<br />
+          Unmanned Aerial Systems<br />
+          Mechanical Systems.
+        </h1>
         <p class="subtitle">
           Mechanical sub-team member designing systems for an autonomous
           wildfire water-retrieval mission.
@@ -197,7 +201,7 @@ const gallery = [
       <section class="next-project">
         <p class="eyebrow">MORE PROJECTS</p>
         <h2>More things I've been building<span>.</span></h2>
-        <a href={`${base}#work`}>Back to selected projects ↗</a>
+        <a href={`${base}#projects`}>Back to selected projects ↗</a>
       </section>
     </main>
 
@@ -228,7 +232,7 @@ const gallery = [
     padding: 22px 5.5%;
   }
   .nav { min-height: 72px; border-bottom: 1px solid #dedbd2; }
-  .wordmark { font-size: 19px; font-weight: 700; letter-spacing: -0.7px; }
+  .wordmark { font-size: 22px; font-weight: 700; letter-spacing: -0.7px; }
   .wordmark span, h1 span, h2 span { color: #648365; }
   nav { display: flex; gap: clamp(18px, 3vw, 42px); }
   nav a, .back-link { color: #55574f; font-size: 12px; }
@@ -337,7 +341,7 @@ const gallery = [
   .next-project { padding: 35px 5.5% 42px; background: #eee9dc; }
   .next-project .eyebrow { margin: 0 0 12px; }
   .next-project h2 { margin-bottom: 20px; font-size: clamp(29px, 4vw, 44px); }
-  .next-project > a { display: inline-block; padding-bottom: 7px; border-bottom: 1px solid #999b8d; font-size: 12px; }
+  .next-project > a { display: inline-block; padding-bottom: 7px; border-bottom: 1px solid #648365; color: #648365; font-size: 12px; }
   footer { color: #77786f; font-size: 9px; letter-spacing: 0.7px; }
   @media (min-width: 1500px) {
     .nav, .hero, .next-project, footer { padding-left: max(5.5%, calc((100% - 1320px) / 2)); padding-right: max(5.5%, calc((100% - 1320px) / 2)); }

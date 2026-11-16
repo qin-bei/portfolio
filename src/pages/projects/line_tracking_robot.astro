@@ -11,7 +11,6 @@ const gallery = [
     src: `${base}images/line_tracking_duck/line_tracking_robot_v3.jpg`,
     alt: "Third iteration of the yellow Robo-Duck with separated printed body and chassis",
     caption: "THIRD ITERATION · MODULAR BODY",
-    featured: true,
   },
   {
     src: `${base}images/line_tracking_duck/line_tracking_robot_pattern.jpg`,
@@ -37,7 +36,7 @@ const gallery = [
     <header class="nav">
       <a class="wordmark" href={base}>Qin Bei<span>.</span></a>
       <nav aria-label="Main navigation">
-        <a href={`${base}#work`}>Projects</a>
+        <a href={`${base}#projects`}>Projects</a>
         <a href={`${base}#about`}>About</a>
         <a href={`${base}#experience`}>Experience</a>
         <a href={`${base}#contact`}>Contact ↗</a>
@@ -46,7 +45,7 @@ const gallery = [
 
     <main>
       <section class="project-header">
-        <a class="back-link" href={`${base}#work`}>← All projects</a>
+        <a class="back-link" href={`${base}#projects`}>← All projects</a>
         <p class="eyebrow">ROBOTICS · MECHANICAL DESIGN</p>
         <h1>Line-Tracking<br />Robo-Duck<span>.</span></h1>
 
@@ -180,7 +179,7 @@ const gallery = [
 
           <div class="gallery-grid">
             {gallery.map((item, index) => (
-              <figure class:list={["gallery-item", item.featured && "featured"]}>
+              <figure class="gallery-item">
                 <a
                   class="gallery-image"
                   href={item.src}
@@ -206,7 +205,7 @@ const gallery = [
       <section class="next-project">
         <p class="eyebrow">MORE PROJECTS</p>
         <h2>More things I've been building<span>.</span></h2>
-        <a href={`${base}#work`}>Back to selected projects ↗</a>
+        <a href={`${base}#projects`}>Back to selected projects ↗</a>
       </section>
     </main>
 
@@ -256,7 +255,7 @@ const gallery = [
   }
 
   .wordmark {
-    font-size: 19px;
+    font-size: 22px;
     font-weight: 700;
     letter-spacing: -0.7px;
   }
@@ -333,9 +332,10 @@ const gallery = [
 
   h1 {
     margin: 0;
-    font-size: clamp(40px, 6vw, 76px);
-    line-height: 1.03;
+    font-size: clamp(42px, 5.2vw, 72px);
+    line-height: 1.02;
     letter-spacing: -0.075em;
+    font-weight: 500;
   }
 
   .project-meta {
@@ -545,27 +545,20 @@ const gallery = [
     margin: 0;
   }
 
-  .gallery-item.featured {
-    grid-column: span 2;
-  }
-
   .gallery-image {
     position: relative;
     display: block;
     overflow: hidden;
-    background: #e8e5dc;
+    background: transparent;
+    aspect-ratio: 1.25 / 1;
   }
 
   .gallery-image img {
     display: block;
     width: 100%;
-    aspect-ratio: 1.2 / 1;
-    object-fit: cover;
+    height: 100%;
+    object-fit: contain;
     transition: transform 250ms ease;
-  }
-
-  .featured .gallery-image img {
-    aspect-ratio: 1.55 / 1;
   }
 
   .gallery-image:hover img {
@@ -621,7 +614,8 @@ const gallery = [
   .next-project > a {
     display: inline-block;
     padding-bottom: 7px;
-    border-bottom: 1px solid #999b8d;
+    border-bottom: 1px solid #648365;
+    color: #648365;
     font-size: 12px;
   }
 
@@ -701,6 +695,10 @@ const gallery = [
 
     nav a {
       font-size: 10px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 8vw, 52px);
     }
 
     .project-header,
