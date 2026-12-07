@@ -1,4 +1,4 @@
-# Qin Bei — Engineering Portfolio
+# Engineering Portfolio
 
 A personal portfolio built with [Astro](https://astro.build/).
 
